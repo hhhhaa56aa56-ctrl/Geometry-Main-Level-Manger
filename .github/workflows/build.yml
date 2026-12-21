@@ -1,0 +1,23 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ui: ["ON", "OFF"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q mod.zip
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: Android32
+          configure-args: -DMLM_UI=${{ matrix.ui }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod-ui-${{ matrix.ui }}
+          path: ${{ steps.build.outputs.build-output }}
