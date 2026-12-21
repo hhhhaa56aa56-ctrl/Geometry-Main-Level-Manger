@@ -1,0 +1,11 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "local.main-levels-manager",
+	"name": "Main Levels Manager",
+	"developer": "Me",
+	"description": "Manage the main levels and their songs: edit, hide, add and delete."
+}
